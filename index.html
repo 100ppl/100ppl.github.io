@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="世界がもし100人の村だったら？ カードの絵をおすと、世界の割合が100個の絵で出るページです。">
+<meta name="description" content="世界がもし100人の村だったら？ 絵をおすと、世界の割合が100個の絵で出るページです。">
 <title>一人でもできる100人村</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
@@ -25,8 +25,6 @@ h1{font-size:clamp(32px,9vw,56px);line-height:1.25}
 #cover .lead{font-size:18px;font-weight:700;margin-top:8px}
 #crowd{display:grid;grid-template-columns:repeat(20,1fr);gap:8px 2px}
 #crowd svg{width:100%;height:clamp(26px,5.4vh,54px)}
-#draw{background:#fff;color:#00629a;border:0;border-radius:10px;padding:10px 20px;font-weight:700;min-height:48px;margin-top:8px}
-#msg{font-weight:700;min-height:1.6em}
 h2{font-size:clamp(20px,5.6vw,32px);line-height:1.5;display:flex;gap:10px;align-items:baseline}
 #quiz h2{font-size:clamp(25px,7vw,38px)}
 .q{display:inline-block}
@@ -167,8 +165,8 @@ a{color:inherit}
 <section id="cover"><div class="in"><div><h1><ruby>一人<rt>ひとり</rt></ruby>でもできる<br>100<ruby>人村<rt>にんむら</rt></ruby></h1>
 <p class="lead">もし<ruby>世界<rt>せかい</rt></ruby>が100人の<ruby>村<rt>むら</rt></ruby>だったら？</p></div>
 <div id="crowd" aria-hidden="true"></div>
-<div><p><b>カードがある人</b>は、カードと<ruby>同<rt>おな</rt></ruby>じ<ruby>絵<rt>え</rt></ruby>をおしていきましょう。<b>カードがない人</b>は、ここでカードを<ruby>引<rt>ひ</rt></ruby>けます。</p>
-<button id="draw">カードを1まい引く</button><p id="msg" role="status"></p></div></div></section>
+<div><p><ruby>絵<rt>え</rt></ruby>をおすと、100人のうち<ruby>何人<rt>なんにん</rt></ruby>かがわかります。<br>「つぎへ」をおして、<ruby>始<rt>はじ</rt></ruby>めましょう。</p>
+<p>カードを<ruby>持<rt>も</rt></ruby>っている人は、カードと<ruby>同<rt>おな</rt></ruby>じ<ruby>絵<rt>え</rt></ruby>をおしてみましょう。</p></div></div></section>
 <section id="quiz"><div class="in"><div class="tagr"><p class="tag">おまけクイズ</p></div><h2><span><ruby>今<rt>いま</rt></ruby>、<ruby>世界<rt>せかい</rt></ruby>の<ruby>人口<rt>じんこう</rt></ruby>は、およそ<ruby>何億人<rt>なんおくにん</rt></ruby>でしょう？</span></h2>
 <div class="opts"><button data-q="60" aria-pressed="false">① <ruby>約<rt>やく</rt></ruby>60<ruby>億人<rt>おくにん</rt></ruby></button><button data-q="80" aria-pressed="false">② <ruby>約<rt>やく</rt></ruby>80<ruby>億人<rt>おくにん</rt></ruby></button><button data-q="100" aria-pressed="false">③ <ruby>約<rt>やく</rt></ruby>100<ruby>億人<rt>おくにん</rt></ruby></button></div>
 <div id="ans" role="status"></div></div></section>
@@ -291,13 +289,12 @@ const osu=g=>g.querySelectorAll('.tabbox').forEach(b=>{
   b.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!m&&x.dataset.tab===b.closest('.item').id));
 });
 document.querySelectorAll('.grp').forEach(osu);
-let kado=false;$('draw').addEventListener('click',()=>{kado=true});
 const kirikae=id=>{
   const g=$(id).closest('.grp'),a=g.querySelector(':scope>.item:not([hidden])');
   if(g.classList.contains('mada')){g.classList.remove('mada');osu(g)}
   if(a.id===id)return;
   const t=items.find(x=>x.id===id),u=items.find(x=>x.id===a.id);
-  if(!kado&&open[u.id]&&t.o.length===u.o.length&&t.o.every((o,i)=>o[1]===u.o[i][1])){pick[id]=pick[u.id];open[id]=1;draw(t)}
+  if(open[u.id]&&t.o.length===u.o.length&&t.o.every((o,i)=>o[1]===u.o[i][1])){pick[id]=pick[u.id];open[id]=1;draw(t)}
   a.hidden=true;$(id).hidden=false;
 };
 const BASHO=[
@@ -495,14 +492,6 @@ $('quiz').addEventListener('click',e=>{
   const ok=b.dataset.q==='80';
   if(ok)b.setAttribute('aria-pressed','true');else if(!$('quiz').querySelector('[aria-pressed=true]'))b.classList.add('no');else return;
   $('ans').innerHTML=ok?R('<p class="big">{正解|せいかい}！ {約|やく}<strong>83{億|おく}人</strong>です。</p><p class="who">2026年の{予測|よそく}です（{国連|こくれん}）。</p><p class="big">この人たちを100人にすると、どうなるでしょう？</p>'):R((b.dataset.q==='60'?'<p class="big">{約|やく}60{億|おく}人は、<strong>1998年ごろ</strong>の{人口|じんこう}です。</p><p class="who">{国連|こくれん}「{世界人口推計|せかいじんこうすいけい}2024{年版|ねんばん}」</p>':'<p class="big">{約|やく}100{億|おく}人は、<strong>2060年ごろ</strong>になると{予測|よそく}されている{人口|じんこう}です。</p><p class="who">2024年に出された{国連|こくれん}の{予測|よそく}です。</p>')+'<p>では、{今|いま}は？ もう{一度|いちど}、えらんでみよう。</p>');
-});
-const lot=w=>{let r=Math.random()*w.reduce((a,b)=>a+b,0);return w.findIndex(x=>(r-=x)<0)};
-$('draw').addEventListener('click',()=>{
-  items.forEach(t=>{pick[t.id]=lot(t.o.map(o=>o[2]));open[t.id]=0});
-  const [s,m,w]=[[0,0,0],[2,0,2],[2,1,1],[1,1,1],[1,0,1]][lot([27,6,5,14,48])];
-  pick.school=s;pick.marry=m;pick.work=w;
-  items.forEach(draw);
-  $('msg').textContent='カードができました。「次へ」をおしてください。';$('draw').textContent='もう1まい引く';
 });
 }
 </script></body></html>
