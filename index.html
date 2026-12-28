@@ -49,6 +49,7 @@ h4{margin:0;font-size:clamp(19px,5.4vw,28px);line-height:1.6;word-break:auto-phr
 .cz .mine:disabled{border:2px dashed var(--ink);color:var(--ink)}
 .cz .ok:disabled{background:var(--you);border-color:var(--you);color:var(--on)}
 .nk .in{gap:8px}.mae{margin:-4px 0;font-size:15px;line-height:1.7}.mada .in>:not(h2):not(.tabbox),.mada .qz,.mada .omk{display:none!important}.mada .tabbox{padding:10px 8px 12px}.mada .tabbox p{font-size:17px;font-weight:700}.mada .tabbox button{min-height:84px;font-size:clamp(14px,4.4vw,17px)}.grp:not(.mada) .gw,.grp:not(.mada) .opts,.grp:not(.mada) .mae{animation:deru .35s ease-out}@keyframes deru{from{opacity:0;transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.grp .gw,.grp .opts,.grp .mae{animation:none!important}}
+#mate{align-self:center;padding:4px 14px;border-radius:10px;background:var(--soft);font-weight:700}#mate[hidden]{display:none}#mate.yure{animation:yure .4s}@keyframes yure{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}@media(prefers-reduced-motion:reduce){#mate.yure{animation:none;outline:3px solid var(--you)}}nav [aria-disabled=true]{opacity:.45}.tome>section:nth-child(n+3){display:none!important}
 .nk h2{font-size:clamp(26px,7.6vw,36px)}.vil{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%;align-self:center}@media(min-width:600px){.scn .vil button{aspect-ratio:1.3}}.vil button{aspect-ratio:1;border:2px solid transparent;border-radius:12px;background:var(--soft);color:light-dark(#b3c7d1,#3f6071);display:grid;place-items:center;padding:3px;font-size:22px;font-weight:700}.vil svg{height:100%;width:100%;min-height:0}.vil button>*{min-height:0;max-height:100%}.vil .in1{color:light-dark(var(--c),color-mix(in srgb,var(--c) 62%,#fff))}.vil button[aria-pressed=true]{border-color:var(--you)}.vil .me{background:light-dark(#fff3cf,#4a3a0c);color:light-dark(#b07d00,#ffd257);grid-template:minmax(0,1fr) auto/100%;font-size:13px;line-height:1.2}.say{min-height:76px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}.say button{background:var(--bg);color:var(--blue);border:2px solid var(--you);border-radius:10px;min-height:44px;padding:4px 14px;font-weight:700}.say .big{font-size:18px;line-height:1.5}.got{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:14px;font-weight:700;color:var(--ink)}.got svg{width:20px;height:24px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 62%,#fff))}.tagr{display:flex;align-items:center}.redo{align-self:center;background:none;border:0;color:var(--sub);font-size:14px;text-decoration:underline;min-height:44px}@keyframes hop{40%{transform:translateY(-9px)}}@media(prefers-reduced-motion:no-preference){.party .vil button{animation:hop .5s ease-out calc(var(--i)*45ms) 2}}
 .own{border-left:4px solid var(--you);padding-left:10px;margin-block:6px}
 .cz small{display:block;font-size:14px;font-weight:400;line-height:1.5}.ex{min-height:136px}.bal{width:min(100%,300px);height:100px;align-self:center;flex:none;overflow:visible;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}.bal .f{fill:currentColor}.bal text{fill:currentColor;stroke:none;font-size:15px;font-weight:700;text-anchor:middle}.bal .ask{font-size:24px}.bal use{fill:currentColor;stroke:none}.bal .beam{transform-origin:150px 20px;transform:rotate(-7deg)}.bal .pl{transform:translateY(10px)}.bal .pr{transform:translateY(-10px)}.bal .beam,.bal .pl,.bal .pr{transition:transform .9s ease-in-out}.bal .rich,.bal .ans,.done .bal .ask{opacity:0}.done .bal .rich,.done .bal .ans{opacity:1}.done .bal .beam,.done .bal .pl,.done .bal .pr{transform:none}@media(prefers-reduced-motion:reduce){.bal *{transition:none!important}}.ex .big{font-size:19px}.ex .when{font-size:15px;font-weight:700}.up{align-self:center}
@@ -167,9 +168,9 @@ a{color:inherit}
 <div id="crowd" aria-hidden="true"></div>
 <div><p><ruby>絵<rt>え</rt></ruby>をおすと、100人のうち<ruby>何人<rt>なんにん</rt></ruby>かがわかります。<br>「つぎへ」をおして、<ruby>始<rt>はじ</rt></ruby>めましょう。</p>
 <p>カードを<ruby>持<rt>も</rt></ruby>っている人は、<ruby>同<rt>おな</rt></ruby>じ<ruby>絵<rt>え</rt></ruby>をおしてみてもいいですよ。</p></div></div></section>
-<section id="quiz"><div class="in"><div class="tagr"><p class="tag">おまけクイズ</p></div><h2><span><ruby>今<rt>いま</rt></ruby>、<ruby>世界<rt>せかい</rt></ruby>の<ruby>人口<rt>じんこう</rt></ruby>は、およそ<ruby>何億人<rt>なんおくにん</rt></ruby>でしょう？</span></h2>
+<section id="quiz"><div class="in"><div class="tagr"><p class="tag"><ruby>最初<rt>さいしょ</rt></ruby>のクイズ</p></div><h2><span><ruby>今<rt>いま</rt></ruby>、<ruby>世界<rt>せかい</rt></ruby>の<ruby>人口<rt>じんこう</rt></ruby>は、およそ<ruby>何億人<rt>なんおくにん</rt></ruby>でしょう？</span></h2>
 <div class="opts"><button data-q="60" aria-pressed="false">① <ruby>約<rt>やく</rt></ruby>60<ruby>億人<rt>おくにん</rt></ruby></button><button data-q="80" aria-pressed="false">② <ruby>約<rt>やく</rt></ruby>80<ruby>億人<rt>おくにん</rt></ruby></button><button data-q="100" aria-pressed="false">③ <ruby>約<rt>やく</rt></ruby>100<ruby>億人<rt>おくにん</rt></ruby></button></div>
-<div id="ans" role="status"></div></div></section>
+<p id="mate"><ruby>正解<rt>せいかい</rt></ruby>すると、つぎへ<ruby>進<rt>すす</rt></ruby>めます。</p><div id="ans" role="status"></div></div></section>
 <section id="nakama" class="nk"><div class="in"><h2><span>みんながあつまる<ruby>村<rt>むら</rt></ruby></span></h2><p class="lv"></p><div class="scn"><div class="top"></div><div class="vil"></div><button class="densha"></button><button class="hata"></button><button class="sea"></button></div><div class="say" role="status"></div><button class="redo">はじめからやりなおす</button></div></section>
 <section id="home"><div class="in"><h2>おうちの方へ</h2><ul>
 <li>人数は、割合を100人にあわせて丸めた、だいたいの数です。</li>
@@ -363,14 +364,14 @@ const mura=()=>{
   const all=here()===17,v=document.querySelector('.vil'),say=document.querySelector('.say');
   v.innerHTML=MURA.map((m,i)=>{const on=kita(m[0]);return `<button data-v="${i}" class="${on?'in1':''} ${on&&yari&&!ippatsu(m[0])?'again':''}" style="--c:${m[2]};--i:${i}" aria-pressed="${sel===i}" aria-label="${P(m[1])}のクイズの仲間${on?'':'（まだ来ていません）'}">${ic(who(i))}</button>`}).join('')
     +(all?`<button data-v="17" class="me" style="--i:17" aria-pressed="${sel===17}">${ic('adult')}<span>あなた</span></button>`:`<button data-v="17" style="--i:17" aria-pressed="${sel===17}" aria-label="まだひみつ">？</button>`);
-  const kn=k=>`aria-pressed="${sel==='k'+k}" data-k="${k}" aria-label="${P(KESHIKI[k][1])}のおまけクイズの景色"`,on=k=>got(KESHIKI[k][0])?'on':'';
+  const kn=k=>`aria-pressed="${sel==='k'+k}" data-k="${k}" aria-label="${P(KESHIKI[k][1])}の${k?'おまけ':''}クイズの景色"`,on=k=>got(KESHIKI[k][0])?'on':'';
   const top=document.querySelector('.top');
   top.innerHTML=`<button class="sky ${on(5)}" ${on(5)?'':'inert'} ${kn(5)}>${SORA}</button><button class="niji ${on(12)}" ${on(12)?'':'inert'} ${kn(12)}>${NIJI}</button><div class="nohara ${on(7)}"></div><button class="yama ${on(7)}" ${on(7)?'':'inert'} ${kn(7)}>${YAMA}</button><div class="town">${KESHIKI.map((x,k)=>x[4]?`<button class="${on(k)}" ${on(k)?'':'inert'} style="--c:${x[3]};--i:${k};grid-row:${x[5]||3};grid-column:${x[4]}" ${kn(k)}>${TATE[x[2]]}</button>`:'').join('')}</div>`;
   document.querySelector('.scn>.sea').outerHTML=`<button class="sea ${on(6)}" ${on(6)?'':'inert'} ${kn(6)}>${UMI}</button>`;
   document.querySelector('.scn>.densha').outerHTML=`<button class="densha ${on(13)}" ${on(13)?'':'inert'} ${kn(13)}>${EKI}</button>`;
   document.querySelector('.scn>.hata').outerHTML=`<button class="hata ${on(11)}" ${on(11)?'':'inert'} ${kn(11)}>${HATA}</button>`;
   const m=MURA[sel],ks=typeof sel==='string'&&KESHIKI[sel.slice(1)];
-  say.innerHTML=ks?`<p>${R('「'+ks[1]+'」のおまけクイズに'+'{正解|せいかい}して、ふえた{景色|けしき}です。')}</p><button data-go="${ks[0]==='population'?'quiz':ks[0]}">もう一度見る</button>`:m?(kita(m[0])&&!ippatsu(m[0])&&(yari||!solved(m[0]))?`<p>${R('「'+m[1]+'」のクイズで{会|あ}った{仲間|なかま}です。'+(yari?'{解|と}き{直|なお}して{一発|いっぱつ}で{正解|せいかい}すると、レベルが{上|あ}がるよ。':''))}</p><button data-re="${m[0]}">${R('{解|と}き{直|なお}す')}</button>`:solved(m[0])?`<p>${R('「'+m[1]+'」のクイズで{会|あ}った{仲間|なかま}です。')}</p><button data-go="${m[0]}">もう一度見る</button>`:`<p>${R('「'+m[1]+'」のクイズに{正解|せいかい}すると、{来|き}てくれます。')}</p><button data-go="${m[0]}">このクイズへ行く</button>`)
+  say.innerHTML=ks?`<p>${R('「'+ks[1]+'」の'+(ks[0]==='population'?'':'おまけ')+'クイズに{正解|せいかい}して、ふえた{景色|けしき}です。')}</p><button data-go="${ks[0]==='population'?'quiz':ks[0]}">もう一度見る</button>`:m?(kita(m[0])&&!ippatsu(m[0])&&(yari||!solved(m[0]))?`<p>${R('「'+m[1]+'」のクイズで{会|あ}った{仲間|なかま}です。'+(yari?'{解|と}き{直|なお}して{一発|いっぱつ}で{正解|せいかい}すると、レベルが{上|あ}がるよ。':''))}</p><button data-re="${m[0]}">${R('{解|と}き{直|なお}す')}</button>`:solved(m[0])?`<p>${R('「'+m[1]+'」のクイズで{会|あ}った{仲間|なかま}です。')}</p><button data-go="${m[0]}">もう一度見る</button>`:`<p>${R('「'+m[1]+'」のクイズに{正解|せいかい}すると、{来|き}てくれます。')}</p><button data-go="${m[0]}">このクイズへ行く</button>`)
     :all?`<p class="big">${R(lv===4?'{村|むら}がかんせい！<br>あなたは100{人村|にんむら}の{村長|そんちょう}です':'コンプリート！<br>100{人村|にんむら}の{仲間|なかま}が{全員|ぜんいん}そろいました')}</p><p>${R(lv===4?'{仲間|なかま}も{景色|けしき}も、ぜんぶそろいました。':'あなたは{長老|ちょうろう}になって、{村|むら}に{入|はい}りました。{村|むら}がもっとにぎやかになると、{村長|そんちょう}になれるよ。')}</p><p>${R('{知|し}ったことを、だれかに{話|はな}してみよう。')}</p>`
     :sel===17?`<p>${R('17人がそろうと、だれが{来|く}るかな？')}</p>`
     :yari?`<p>${R('{点線|てんせん}の人をおして{解|と}き{直|なお}すと、レベルが{上|あ}がるよ。うすい{人|ひと}をおすと、まだのクイズへ行けます。')}</p>`:`<p>${R('クイズに{正解|せいかい}すると、{仲間|なかま}が1人ずつ{来|き}ます。まちがえても、もう{一度|いちど}えらべます。うすい{人|ひと}をおしてみよう。')}</p>`;
@@ -422,19 +423,21 @@ const naosu=id=>{
 };
 for(const id in done)if(QUIZ[id]&&$(id))answer(id);
 mura();
+const tome=()=>!done.population;
 const deck=$('deck'),pages=[...deck.children],calm=matchMedia('(prefers-reduced-motion:reduce)');
 let to=0,from=null;
 const mark=()=>{
   $('pos').textContent=`${to+1} / ${pages.length}`;
+  const T=tome();deck.classList.toggle('tome',T);$('mate').hidden=!T;$('next').setAttribute('aria-disabled',T&&to===1);
   $('prev').disabled=to===0;$('next').disabled=to===pages.length-1;
   document.querySelector('nav').style.setProperty('--p',(to+1)/pages.length*100+'%');
   pages.forEach((x,i)=>x.inert=i!==to);
   if(pages[to].id==='sanpo')$('next').innerHTML=R(sub?'{地図|ちず}へ':'つぎへ');else{if(sub&&pages[to].id!=='nakama')hiraku(null);$('next').innerHTML=R('つぎへ')}
-  const v=pages[to].id==='nakama';$('see').classList.toggle('off',v&&!from);$('see').innerHTML=R(v?'{村|むら}をとじる':'{村|むら}を見る');
+  const v=pages[to].id==='nakama';$('see').classList.toggle('off',T||v&&!from);$('see').innerHTML=R(v?'{村|むら}をとじる':'{村|むら}を見る');
   if(pages[to].id==='nakama'&&here()===17&&!seen){seen=true;$('nakama').classList.add('party')}
 };
 const go=(n,jump)=>{
-  n=Math.max(0,Math.min(pages.length-1,n));if(n!==to)pages[n].scrollTop=0;to=n;if(pages[n].id!=='nakama')from=null;mark();
+  n=Math.max(0,Math.min(tome()?1:pages.length-1,n));if(n!==to)pages[n].scrollTop=0;to=n;if(pages[n].id!=='nakama')from=null;mark();
   deck.scrollTo({left:to*deck.clientWidth,behavior:jump||calm.matches?'instant':'smooth'});
 };
 const see=()=>{
@@ -442,7 +445,7 @@ const see=()=>{
   from=[to,pages[to].scrollTop];sel=-1;mura();go(pages.findIndex(x=>x.id==='nakama'),true);
 };
 $('see').addEventListener('click',see);
-$('quiz').addEventListener('click',e=>{if(e.target.closest('[data-q="80"]')&&!done.population){const mae=level();done.population=1;keep();sel=-1;mura();setTimeout(()=>party('population',false,mae),450)}});
+$('quiz').addEventListener('click',e=>{if(e.target.closest('[data-q="80"]')&&!done.population){const mae=level();done.population=1;keep();mark();sel=-1;mura();setTimeout(()=>party('population',false,mae),450)}});
 $('pop').addEventListener('click',e=>{$('pop').close();if(e.target.closest('[data-see]'))see()});
 $('pop').addEventListener('close',()=>clearTimeout(popT));
 let gFrom=null;
@@ -451,9 +454,10 @@ deck.addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)a
 addEventListener('message',e=>{const f=$('gm').firstChild;if(f&&e.source===f.contentWindow&&e.data==='mura-close'){$('gm').hidden=true;$('gm').innerHTML='';gFrom?.focus({preventScroll:true})}});
 let idle;
 deck.addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{const n=Math.round(deck.scrollLeft/deck.clientWidth);if(n!==to){to=n;if(pages[n].id!=='nakama')from=null;mark()}pages.forEach((x,i)=>{if(i!==to)x.scrollTop=0})},90)},{passive:true});
+const matte=()=>{const m=$('mate');m.scrollIntoView({block:'nearest'});m.classList.remove('yure');void m.offsetWidth;m.classList.add('yure')};
 const inMap=()=>sub&&pages[to].id==='sanpo',toMap=()=>{const id=sub;hiraku(null);document.querySelector(`[data-b="${id}"]`).focus({preventScroll:true})};
 $('prev').addEventListener('click',()=>inMap()?toMap():go(to-1));
-$('next').addEventListener('click',()=>inMap()?toMap():go(to+1));
+$('next').addEventListener('click',()=>tome()&&to===1?matte():inMap()?toMap():go(to+1));
 addEventListener('keydown',e=>{if($('pop').open||!$('gm').hidden)return;if(e.key==='ArrowRight')go(to+1);else if(e.key==='ArrowLeft')go(to-1);else return;e.preventDefault()});
 let wide=deck.clientWidth;
 const ro=new ResizeObserver(()=>{if(deck.clientWidth!==wide){wide=deck.clientWidth;go(to,true)}});ro.observe(deck);
