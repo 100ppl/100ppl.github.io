@@ -69,11 +69,11 @@ h4{margin:0;font-size:clamp(19px,5.4vw,28px);line-height:1.6;word-break:auto-phr
 details[open]>summary{color:var(--ink)}
 summary{min-height:44px;padding-block:10px;font-size:15px;font-weight:700;color:var(--blue);cursor:pointer}
 details p{margin-bottom:8px}
-nav{position:relative;display:grid;grid-template-columns:1fr auto auto 1fr;gap:8px;align-items:center;padding:9px max(16px,calc(50% - 344px));border-top:4px solid var(--soft2)}
+nav{position:relative;display:grid;grid-template-columns:auto auto auto 1fr;gap:8px;align-items:center;padding:9px max(16px,calc(50% - 344px));border-top:4px solid var(--soft2)}
 nav::before{content:"";position:absolute;top:-4px;left:0;height:4px;width:var(--p,0%);background:var(--you)}
 nav button{min-height:48px;border-radius:10px;border:2px solid var(--you);background:var(--bg);color:var(--blue);font-weight:700}
 #next{background:var(--you);color:var(--on)}
-nav button:disabled,nav #see.off{visibility:hidden}nav button{padding-inline:8px;white-space:nowrap}#see{min-width:92px}@media(max-width:350px){nav{gap:5px!important;padding-inline:8px!important}nav button{padding-inline:4px;font-size:15px}#see{min-width:84px}#pos{min-width:3.6em!important;font-size:14px}.vil .me{font-size:10px!important}}
+nav button:disabled,nav #see.off{visibility:hidden}nav button{padding-inline:8px;white-space:nowrap}#prev,#next{min-width:74px}#see{min-width:112px;justify-self:end}@media(max-width:350px){nav{gap:5px!important;padding-inline:8px!important}nav button{padding-inline:4px;font-size:15px}#prev,#next{min-width:62px}#see{min-width:92px}#pos{min-width:3.6em!important;font-size:14px}.vil .me{font-size:10px!important}}
 .grp>.item{padding:0;border:0;min-height:100%}.grp>.item>.in,.grp>.item>.qz{min-height:calc(100dvh - 70px)}.grp [hidden]{display:none!important}.item+.item{border-top:0}
 .tabbox{background:var(--soft);border-radius:12px;padding:4px 8px 8px;display:grid;gap:3px}.tabbox p{font-size:14px;font-weight:700;text-align:center}
 .tabs{display:flex;gap:6px}.tabs button{flex:1 1 0;min-height:48px;padding:3px 4px;border:2px solid var(--tc);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;line-height:1.35;display:flex;align-items:center;justify-content:center;gap:4px}.tabs b{color:var(--tc);font-size:19px}.tabs small{display:inline-block;font-size:12px}.tabs [aria-pressed=true]{background:var(--tc);color:var(--on)}.tabs [aria-pressed=true] b{color:inherit}.tabs .fin span::after{content:" ○"}.tabs [data-n="3"]{flex-grow:1.35}.grp .gw{flex-basis:130px;min-height:130px}
@@ -176,7 +176,7 @@ a{color:inherit}
 <li>名前などの入力はなく、選んだ内容はどこにも送られません。クイズの答えとゲームの得点は、このスマホの中だけにのこります。</li></ul>
 <details><summary>数字のもと</summary><ul id="srcs"></ul></details></div></section>
 </main>
-<nav><button id="prev">もどる</button><span id="pos" aria-live="polite"></span><button id="see"></button><button id="next"><ruby>次<rt>つぎ</rt></ruby>へ</button></nav>
+<nav><button id="prev">もどる</button><span id="pos" aria-live="polite"></span><button id="next">つぎへ</button><button id="see"></button></nav>
 <dialog id="pop" tabindex="-1"></dialog><div id="gm" hidden></div>
 <script>
 {
@@ -340,7 +340,7 @@ const nami=(y,h)=>{let d=`M0 ${y}`;for(let i=0;i<16;i++)d+=`q12.5 ${i%2?h:-h} 25
 const UMI=`<svg viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true"><path class="a" fill="currentColor" opacity=".7" d="${nami(14,14)}"/><path class="d" fill="currentColor" d="${nami(27,12)}"/></svg>`;
 const chizu=()=>{document.querySelector('.bs').innerHTML=BASHO.map(([id,n,x,y,e])=>{const ok=solved(id),k=MURA.findIndex(m=>m[0]===id);return `<button data-b="${id}" class="${ok?'fin':''}" style="left:${x}%;top:${y}%;--c:${k<0?'#000':MURA[k][2]}" aria-label="${P(n)}のクイズ${ok?'（正解しました）':''}"><svg viewBox="0 0 100 64" aria-hidden="true">${e}</svg><span class="nm">${ok?'○ ':''}${R(n)}</span>${ok&&k>=0?`<span class="kita">${ic(who(k))}</span>`:''}</button>`}).join('')};
 let sub=null;
-const hiraku=id=>{sub=id;const s=$('sanpo');s.querySelector('.in').hidden=!!id;BASHO.forEach(b=>$(b[0]).hidden=b[0]!==id);s.scrollTop=0;if(!id)chizu();$('next').innerHTML=R(id?'{地図|ちず}へ':'{次|つぎ}へ')};
+const hiraku=id=>{sub=id;const s=$('sanpo');s.querySelector('.in').hidden=!!id;BASHO.forEach(b=>$(b[0]).hidden=b[0]!==id);s.scrollTop=0;if(!id)chizu();$('next').innerHTML=R(id?'{地図|ちず}へ':'つぎへ')};
 let sel=-1,seen=false;
 const LV=['{旅人|たびびと}','{村人|むらびと}','{先生|せんせい}','{長老|ちょうろう}','{村長|そんちょう}'];
 const ippatsu=id=>done[id]!==undefined&&(QUIZ[id][2]<0||done[id]===QUIZ[id][2]);
@@ -419,7 +419,7 @@ const mark=()=>{
   $('prev').disabled=to===0;$('next').disabled=to===pages.length-1;
   document.querySelector('nav').style.setProperty('--p',(to+1)/pages.length*100+'%');
   pages.forEach((x,i)=>x.inert=i!==to);
-  if(pages[to].id==='sanpo')$('next').innerHTML=R(sub?'{地図|ちず}へ':'{次|つぎ}へ');else{if(sub&&pages[to].id!=='nakama')hiraku(null);$('next').innerHTML=R('{次|つぎ}へ')}
+  if(pages[to].id==='sanpo')$('next').innerHTML=R(sub?'{地図|ちず}へ':'つぎへ');else{if(sub&&pages[to].id!=='nakama')hiraku(null);$('next').innerHTML=R('つぎへ')}
   const v=pages[to].id==='nakama';$('see').classList.toggle('off',v&&!from);$('see').innerHTML=R(v?'{村|むら}をとじる':'{村|むら}を見る');
   if(pages[to].id==='nakama'&&here()===17&&!seen){seen=true;$('nakama').classList.add('party')}
 };
