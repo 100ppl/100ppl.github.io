@@ -208,7 +208,7 @@ const pick=()=>{
     info.innerHTML=R(`<span>16か{国|こく}のうち、<strong>${found}</strong>か{国|こく}{見|み}つけました。</span><span style="font-size:14px;font-weight:400">○あたり ×こえていない {点線|てんせん}は{見|み}のがした{国|くに}</span>`);
     act.innerHTML=`<button>${R('{得点|とくてん}と{順番|じゅんばん}を{見|み}る')}</button>`;
     act.firstChild.onclick=()=>result(p,o,'1か{国|こく}{見|み}つけると6.25{点|てん}で、16か{国|こく}{全部|ぜんぶ}で100{点|てん}です。1{億人|おくにん}をこえていない{国|くに}をえらぶと、1つにつき2{点|てん}へります。0{点|てん}より{下|した}にはなりません。',
-      `<ul style="margin:0;padding-left:1.3em"><li>${R('ヨーロッパで1{億人|おくにん}をこえるのは、ロシアだけです。{次|つぎ}に{多|おお}いドイツは、{約|やく}8400{万人|まんにん}です。')}</li><li>${R('{日本|にほん}は、{世界|せかい}で12{番目|ばんめ}です。')}</li></ul>`,...(jokyu?[['{上級編|じょうきゅうへん}に{進|すす}む',choose]]:[]),['もう{一度|いちど}',pick],[solo?'もどる':'ほかのゲーム',()=>show('home')]);
+      `${p===100&&!jokyu?`<p style="border:2px dashed var(--you);border-radius:12px;padding:10px 14px;font-weight:700">${R('{全部|ぜんぶ}{見|み}つけたので、かくれステージがひらきました！ {下|した}の「{上級編|じょうきゅうへん}に{進|すす}む」から{遊|あそ}べます。')}</p>`:''}<ul style="margin:0;padding-left:1.3em"><li>${R('ヨーロッパで1{億人|おくにん}をこえるのは、ロシアだけです。{次|つぎ}に{多|おお}いドイツは、{約|やく}8400{万人|まんにん}です。')}</li><li>${R('{日本|にほん}は、{世界|せかい}で12{番目|ばんめ}です。')}</li></ul>`,...(jokyu||p===100&&hiraku()?[['{上級編|じょうきゅうへん}に{進|すす}む',choose]]:[]),['もう{一度|いちど}',pick],[solo?'もどる':'ほかのゲーム',()=>show('home')]);
   };
   $('cards').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;const i=+x.dataset.c;if(on.has(i))on.delete(i);else if(on.size<16)on.add(i);else{info.innerHTML=R('16か{国|こく}までです。かえるときは、えらんだ{国|くに}をもう{一度|いちど}おしてください。');return}x.setAttribute('aria-pressed',on.has(i));say()};
   say();
@@ -258,7 +258,8 @@ const sort=n=>{
   };
   info.innerHTML=R('{国|くに}の{札|ふだ}を{指|ゆび}でつかんで、{動|うご}かしてください。');paintList();say();
 };
-const chiiki=location.hash.startsWith('#area'),jokyu=location.hash!=='#area';
+const chiiki=location.hash.startsWith('#area'),ZEN='mura100-16',zenbu=()=>{try{return !!localStorage.getItem(ZEN)}catch{return false}};let jokyu=location.hash!=='#area'||zenbu();
+const hiraku=()=>{try{localStorage.setItem(ZEN,1)}catch{}document.querySelector('[data-go=sort]').hidden=false;return jokyu=true};
 if(chiiki||location.hash==='#mura'){$('toM').hidden=false;$('toM').onclick=()=>parent.postMessage('mura-close','*')}
 if(chiiki)$('toM').textContent='もどる';
 document.querySelector('[data-go=sort]').hidden=!jokyu;

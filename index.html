@@ -475,7 +475,7 @@ deck.addEventListener('click',e=>{
     const x=$(g.dataset.go),p=x.closest('#deck>section'),oya=OYA[x.id],id=oya||x.id;if(oya)x.hidden=false;
     if(p.id==='sanpo')hiraku(id);if(p.classList.contains('grp'))kirikae(id);
     go(pages.indexOf(p),true);const z=x.querySelector('.qz');if(!z)return;p.scrollTop=ue(z);x.querySelector('h4').focus({preventScroll:true});return}
-  if(e.target.closest('.redo')){done={};keep();location.reload();return}
+  if(e.target.closest('.redo')){done={};keep();try{localStorage.removeItem('mura100-16')}catch{}location.reload();return}
   const sec=e.target.closest('.item'),q=sec&&sec.querySelector('.qz');
   if(e.target.closest('.tog'))return;
   if(e.target.closest('.toq')){slide(sec.closest('section'),ue(q));q.querySelector('h4').focus({preventScroll:true});return}
