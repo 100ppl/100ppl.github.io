@@ -89,7 +89,7 @@ nav button:disabled,nav #see.off{visibility:hidden}nav button{padding-inline:8px
 .map2 .nm{background:var(--bg);border:2px solid var(--you);border-radius:20px;padding:0 10px;font-weight:700;font-size:14px;line-height:1.75;white-space:nowrap}.map2 .fin .nm{background:var(--you);color:var(--on)}
 .map2 .kita{position:absolute;right:2%;bottom:24px;width:34px;height:52%;color:light-dark(var(--c),color-mix(in srgb,var(--c) 62%,#fff));--gap:light-dark(#dcefc9,#1f3b2a)}
 .lv{margin:0;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:flex-end}.lv b{font-size:19px}.lv .pp{display:flex;gap:4px}.lv .pp i{width:11px;height:22px;border-radius:4px;background:var(--soft2)}.lv .pp .f{background:#f2a900}.scn .vil .again{border:2px dashed var(--you)}.lvup{background:light-dark(#fff3cf,#4a3a0c);border-radius:12px;padding:6px 14px;font-weight:700}.lvup b{font-size:21px}
-.tog{margin-right:auto}#area .gw{flex-basis:96px;min-height:96px}.kakure{border:2px dashed var(--you);border-radius:12px;padding:10px;text-align:center;font-weight:700}.kakure button{display:block;width:100%;min-height:48px;margin-top:6px;border:0;border-radius:10px;background:var(--you);color:var(--on);font-weight:700}
+.tog{margin-right:auto}#area .gw{flex-basis:96px;min-height:96px}
 /* 村の景色：上から、空・建物・人・海。まだの所は、何が出るかわからないように、見えません（下の opacity）。空は上の半分まで。山は空の手前、建物のうしろ。建物は3列で、奥が病院・学校・気象台・リサイクル工場・風車、中が役場・市場・パン屋・公園・井戸・鐘、手前が家5軒と食堂です。線路と畑は、人と海のあいだ。 */
 .scn [hidden]{display:none!important}.scn .vil button{--gap:light-dark(#eaf5fa,#152f3f)}.scn .vil .in1{--gap:light-dark(#fff,#1a3a4d)}#pop .hero{--gap:var(--bg)}#pop .mini i{--gap:var(--soft)}.scn{width:100%;align-self:center;border-radius:16px;overflow:hidden;background:light-dark(#f3fafd,#112733)}
 .top{position:relative;height:clamp(184px,32svh,272px)}.scn button{border:0;cursor:pointer;padding:0}.scn .sky:not(.on),.scn .niji:not(.on),.scn .densha:not(.on),.scn .sea:not(.on),.scn .hata:not(.on),.town button:not(.on){opacity:0}.town button:not(.on) .w{fill:none}
@@ -387,7 +387,6 @@ const answer=id=>{
   q.classList.add('done');document.querySelectorAll(`[data-tab="${id}"][data-z="1"]`).forEach(x=>x.classList.add('fin'));
   ex.innerHTML=`<p class="big">${z[2]<0?R('{実|じつ}は、3つともです。'):(!ex.dataset.calm?R('{正解|せいかい}！ '):'こたえは、')+'①②③'[bs.findIndex(x=>+x.dataset.a===z[2])]+'です。'}</p><p class="when">${R('いつ：'+z[5])}</p><p>${R(z[3])}</p>${t.includes(z[2])?own(z[2]):''}${z[8]?`<details><summary>${R('ほかの{答|こた}えの{話|はなし}')}</summary>${[0,1,2].filter(i=>i!==z[2]&&z[8][i]).map(own).join('')}</details>`:''}${z[7]?`<details><summary>${R('もっと{知|し}る')}</summary>${z[7].map(x=>`<p>${R(x)}</p>`).join('')}</details>`:''}<p class="who">${R('{出典|しゅってん}：'+z[4])}</p>`;
   if(id==='kaze')ex.querySelector('.when').insertAdjacentHTML('afterend',`<div class="den"><p><b>${R('{世界|せかい}の{電気|でんき}をぜんぶで100とすると')}</b></p><ul>${[['{石炭|せきたん}',33],['{天然|てんねん}ガス',22],['{水|みず}の{力|ちから}',14,1],['{原子力|げんしりょく}',9],['{太陽|たいよう}の{光|ひかり}',9,1],['{風|かぜ}の{力|ちから}',8,1],['{石油|せきゆ}、{木|き}や{生|なま}ごみなど',5]].map(([n,v,c])=>`<li class="${c?'sz':''}"><span>${R(n)}</span><i style="--w:${v/33*100}%"></i><b>${v}</b></li>`).join('')}</ul><p class="who">${R('{色|いろ}のついた3つが、{水|みず}・{太陽|たいよう}・{風|かぜ}の{力|ちから}です。だいたいの{数|かず}です。')}</p></div>`);
-  if(id==='poor1')ex.insertAdjacentHTML('afterbegin',`<div class="kakure">${R('かくれステージがひらきました')}<button data-game="sort">${R('{上級編|じょうきゅうへん}：{人口|じんこう}の{多|おお}い{順|じゅん}に{並|なら}べかえよう')}</button></div>`);
   const x=KESHIKI.find(x=>x[0]===id);if(x)q.querySelector('.tagr').insertAdjacentHTML('beforeend',`<span class="got"><span>${R(FUERU[x[2]][0].replace(/[！。]/,''))}</span></span>`);
   if(KO[id]){$(KO[id]).hidden=false;ex.insertAdjacentHTML('beforeend',`<button class="next2" data-go="${KO[id]}">${R('おまけクイズが{出|で}ました')}<span aria-hidden="true"> ↓</span></button>`)}
   if(n>=0)q.querySelector('.tagr').insertAdjacentHTML('beforeend',`<span class="got" style="--c:${MURA[n][2]}">${ic(who(n))}<span>${R('{仲間|なかま}が1人{来|き}ました')}</span></span>`);
@@ -413,7 +412,7 @@ const party=(id,old,mae)=>{
   p.innerHTML=(soft?'':kami(left?28:60))
     +`<div class="hero" ${left?'':'style="--c:#b07d00"'} aria-hidden="true">${ic(left?who(n):'adult')}</div><p class="t">${R(left?'{仲間|なかま}が{来|き}ました！':'{全員|ぜんいん}そろいました！')}</p>
     <div class="mini" aria-hidden="true">${MURA.map((m,i)=>`<i class="${kita(m[0])?'on':''} ${i===n?'new':''}" style="--c:${m[2]}">${ic(who(i))}</i>`).join('')}<i class="${left?'':'on'}" style="--c:#b07d00">${left?'':ic('adult')}</i></div>`
-    +up+(left?`<p>${R(`100{人村|にんむら}に${17-left}人。あと${left}人です。`)}</p>${KO[id]&&!solved(KO[id])?`<p><b>${R('おまけクイズも{出|で}ました！')}</b></p>`:''}${id==='poor1'?`<p><b>${R('かくれステージもひらきました！')}</b></p>`:''}`:`<p>${R('{村|むら}に、あなたも{入|はい}りました。')}</p><button class="main" data-see>${R('{村|むら}を見る')}</button><button>${R('こたえを{読|よ}む')}</button>`);
+    +up+(left?`<p>${R(`100{人村|にんむら}に${17-left}人。あと${left}人です。`)}</p>${KO[id]&&!solved(KO[id])?`<p><b>${R('おまけクイズも{出|で}ました！')}</b></p>`:''}`:`<p>${R('{村|むら}に、あなたも{入|はい}りました。')}</p><button class="main" data-see>${R('{村|むら}を見る')}</button><button>${R('こたえを{読|よ}む')}</button>`);
   p.showModal();p.focus();clearTimeout(popT);if(left)popT=setTimeout(()=>p.close(),up?4000:3000);
 };
 const naosu=id=>{
@@ -450,7 +449,7 @@ $('pop').addEventListener('click',e=>{$('pop').close();if(e.target.closest('[dat
 $('pop').addEventListener('close',()=>clearTimeout(popT));
 let gFrom=null;
 const asobu=(b,h)=>{gFrom=b;$('gm').innerHTML=`<iframe src="game.html#${h}" title="100人村のゲーム"></iframe>`;$('gm').hidden=false;$('gm').firstChild.focus()};
-deck.addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)asobu(b,b.dataset.game==='area'&&solved('poor1')?'area-sort':b.dataset.game)});
+deck.addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)asobu(b,b.dataset.game)});
 addEventListener('message',e=>{const f=$('gm').firstChild;if(f&&e.source===f.contentWindow&&e.data==='mura-close'){$('gm').hidden=true;$('gm').innerHTML='';gFrom?.focus({preventScroll:true})}});
 let idle;
 deck.addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{const n=Math.round(deck.scrollLeft/deck.clientWidth);if(n!==to){to=n;if(pages[n].id!=='nakama')from=null;mark()}pages.forEach((x,i)=>{if(i!==to)x.scrollTop=0})},90)},{passive:true});
