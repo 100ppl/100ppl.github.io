@@ -80,7 +80,7 @@ const MONO=[
 ['suma','スマホ','1日{分|ぶん}',100,0,'<rect x="13" y="3" width="22" height="42" rx="4" fill="#33424b"/><path fill="#8fd0ee" d="M16 8h16v29H16z"/><circle cx="24" cy="41" r="1.8" fill="#cfd8dc"/><path fill="#fff" d="M19 15h10v7h-6l-3 3v-3h-1z"/>']];
 let kago={};
 const goukei=()=>MONO.reduce((a,x)=>a+x[3]*(kago[x[0]]||0),0);
-const kaiStart=()=>{m.className='start';m.innerHTML=`<h1>${R('1日3ドルで<br>お{買|か}いもの')}</h1><p>${R(`1日を3ドルでくらすなら、{何|なに}をえらびますか？`)}</p><p>${R(`3ドルは、{日本|にほん}の{物|もの}の{値段|ねだん}に{合|あ}わせると、{約|やく}${YEN}{円|えん}です。1{人|り}の、1日{分|ぶん}のお{金|かね}です。`)}</p><div class="act" style="margin-top:0">${modoru()}<button data-kai>はじめる</button></div>`};
+const kaiStart=()=>{m.className='start';m.innerHTML=`<h1>${R('1日3ドルで<br>お{買|か}いもの')}</h1><p>${R(`1日を3ドルでくらすなら、{何|なに}をえらびますか？`)}</p><p>${R(`3ドル（{日本|にほん}のモノの{値段|ねだん}に{合|あ}わせた{目安|めやす}は${YEN}{円|えん}）が、1{人|り}の1日{分|ぶん}のお{金|かね}です。`)}</p><div class="act" style="margin-top:0">${modoru()}<button data-kai>はじめる</button></div>`};
 const kai=()=>{m.className='';m.innerHTML=`<div class="hd"><h1>${R('1日3ドルでお{買|か}いもの')}</h1><button class="sub" data-end>やめる</button></div><div id="money"><p>のこり <b id="nokori"></b></p><div id="bar"><i></i></div></div><p id="say" role="status">${R('{今日|きょう}ひつようなものを、えらぼう。')}</p>
 <div id="shop">${MONO.map(x=>`<div class="it" data-i="${x[0]}"><button data-buy="${x[0]}">${S(x[5])}<span>${R(x[1])}</span><small>${R(x[2])} <b>${x[3]}円</b></small></button></div>`).join('')}<button id="kime" data-kime>${R('これで1日くらす')}</button></div>`;egaku()};
 const egaku=()=>{const n=YEN-goukei();$('nokori').innerHTML=`${n}<small style="font-size:.55em">${R('{円|えん}')}</small>`;m.querySelector('#bar i').style.width=n/YEN*100+'%';
