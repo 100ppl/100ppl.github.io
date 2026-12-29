@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>100人村のゲーム（お買いもの・ごみ分け・地球何個分・水くみ）</title>
+<title>100人村のゲーム（お買いもの・ごみ分け・地球何個分・水くみ・冷蔵庫）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1d27);--ink:light-dark(#1d2226,#f1f6f8);--you:light-dark(#0079b8,#4cc0f2);--on:light-dark(#fff,#08202c);--soft:light-dark(#e3f4fb,#17374a);--sub:light-dark(#4a565e,#b5c8d2);--line:light-dark(#9cc9dd,#35687f);--card:light-dark(#fff,#132c39)}
@@ -12,7 +12,7 @@ button.sub{background:var(--bg);color:var(--you)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main{height:100dvh;max-width:560px;margin:auto;padding:8px 12px 10px;display:flex;flex-direction:column;gap:8px}
 .hd{display:flex;gap:10px;align-items:center;min-height:48px}.hd h1{flex:1;font-size:clamp(17px,5vw,22px);line-height:1.45}.hd button{min-height:44px;padding:2px 14px;font-size:15px}
-.start{justify-content:center;gap:16px;padding:20px 16px;overflow:auto}.start h1{font-size:clamp(28px,8vw,42px);line-height:1.4}.start p{font-size:17px;line-height:1.85}
+.start{justify-content:safe center;gap:16px;padding:20px 16px;overflow:auto}.start h1{font-size:clamp(28px,8vw,42px);line-height:1.4}.start p{font-size:17px;line-height:1.85}
 .res{overflow:auto;gap:12px;padding:16px}.res h2{font-size:clamp(18px,5.5vw,28px);line-height:1.5}.big{font-size:clamp(40px,13vw,64px);font-weight:700;line-height:1.1;color:var(--you)}.big small{font-size:.42em}
 .note{color:var(--sub);font-size:14px;line-height:1.7}.talk{background:var(--soft);border-radius:12px;padding:12px 14px;font-weight:700}
 .act{display:flex;gap:10px;margin-top:auto;padding-top:4px}.act button{flex:1}
@@ -35,6 +35,14 @@ main{height:100dvh;max-width:560px;margin:auto;padding:8px 12px 10px;display:fle
 #yu{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}#yu span{width:5.5em}#yu div{flex:1;height:18px;border-radius:9px;background:var(--soft);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}#yu i{display:block;height:100%;width:0;background:var(--you)}#yu .abu{background:#e07b2c}
 #aruku{min-height:84px;font-size:22px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#aruku:disabled{opacity:.4}
 .kura p{font-size:15px;line-height:1.5;margin-top:6px}.kura div{display:flex;align-items:center;gap:8px}.kura i{height:18px;border-radius:5px;background:var(--you);min-width:2px}
+/* 冷蔵庫 */
+#you{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:0;list-style:none}#you li{text-align:center;font-weight:700;font-size:15px;line-height:28px;border-radius:8px;background:var(--soft)}#you .sumi{opacity:.45}#you .ima{background:var(--you);color:var(--on)}
+#rei{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:16px;background:light-dark(#b9c6cd,#48565f)}.hy{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:light-dark(#eef4f7,#1c2b34)}.hy.ake{flex:1;min-height:0}
+.to{display:flex;justify-content:space-between;align-items:center;min-height:44px;border:0;border-radius:0;background:light-dark(#fff,#2b3b45);color:var(--ink);font-size:16px;padding:2px 14px}.to i{width:64px;height:8px;border-radius:4px;background:light-dark(#8b9aa3,#93a4ae)}.ake .to{min-height:34px;font-size:14px;background:none}.ake .to i{display:none}
+.nk{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;padding:0 8px 8px}.nk p{grid-column:1/-1;align-self:center;text-align:center}.t .nk{background:light-dark(#d8ecf7,#17374a);padding-top:8px}
+.tb{min-height:0;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);color:var(--ink);border-color:var(--line);font-size:clamp(12px,3.6vw,16px);line-height:1.3}.tb svg{width:auto;height:min(42px,5.6svh);flex:none;margin-bottom:2px}.tb small{font-size:.92em;font-weight:400}.tb.kyo small{background:#c62f22;color:#fff;border-radius:6px;padding:0 6px;font-weight:700}.tb[aria-pressed=true]{border:3px solid var(--you);background:var(--soft)}.ok2{border-style:dashed;border-color:var(--you);color:var(--you)}
+#bon{display:flex;align-items:center;gap:8px}#bon p{font-weight:700;font-size:14px;width:3.6em;line-height:1.45}#bon>span,#bon>button[data-tb]{width:50px;height:50px;min-height:0;padding:4px;border-radius:50%;flex:none;background:var(--card);border:2px dashed var(--line)}#bon>button[data-tb]{border:2px solid var(--you)}#bon svg{width:100%;height:100%;display:block}#bon [data-taberu]{flex:1;min-height:56px;padding:4px 6px;line-height:1.4}
+.hns{display:grid;gap:6px}.hns h3{margin:8px 0 0;font-size:17px;color:var(--you)}.wfd{border:3px solid var(--you);border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.8}.wfd a{display:inline-block;color:var(--you);padding:8px 0;min-height:44px}
 /* ごみ分け */
 #river{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:light-dark(#cfe6b8,#23412c);touch-action:none;user-select:none;-webkit-user-select:none}
 #river>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -199,11 +207,65 @@ const mizuEnd=()=>{const q=Z;Z=null;const o=Math.round(q.t-120),nin=q.L/20;m.cla
 <p class="talk">${R('{話|はな}してみよう：{水|みず}くみの{時間|じかん}がなくなったら、{何|なに}ができるようになる？')}</p>
 <p class="note">${R('{道|みち}のりや{時間|じかん}は、ゲームのために{決|き}めたものです。{水|みず}くみの{大変|たいへん}さは、{場所|ばしょ}や{人|ひと}によってちがいます。')}</p>
 <div class="act">${modoru()}<button data-mizu>${R('もう{一度|いちど}')}</button></div>`;m.scrollTop=0};
+/* ---------- 冷蔵庫の1週間（フードロス） ---------- */
+const TBM={r:[['{牛乳|ぎゅうにゅう}','<path fill="#fff" stroke="#3b8fb5" stroke-width="2" d="M14 16h20v28H14z"/><path fill="#8fd0ee" stroke="#3b8fb5" stroke-width="2" d="m14 16 4-10h12l4 10z"/><path fill="#3b8fb5" d="M14 26h20v9H14z"/>'],
+['たまご','<path fill="#f3dcc0" stroke="#b98d60" stroke-width="2" d="M24 5c8 0 14 12 14 22 0 9-6 15-14 15s-14-6-14-15C10 17 16 5 24 5z"/>'],
+['とうふ','<path fill="#fff" stroke="#8b98a0" stroke-width="2" d="m6 20 14-8 22 6v14l-14 8-22-6z"/><path fill="none" stroke="#8b98a0" stroke-width="2" d="m6 20 22 6 14-8M28 26v14"/>'],
+['ハム','<circle cx="24" cy="24" r="18" fill="#f3a3ab" stroke="#b85566" stroke-width="3"/><g fill="#fbd3d6"><circle cx="18" cy="19" r="3"/><circle cx="30" cy="22" r="2.5"/><circle cx="21" cy="31" r="2.5"/></g>'],
+['ヨーグルト','<path fill="#fff" stroke="#5a7fb0" stroke-width="2" d="M10 14h28l-4 28H14z"/><path fill="#5a7fb0" d="M8 9h32v6H8zM13 24h22l-1 9H14z"/>'],
+['{魚|さかな}','<path fill="#7fa9c4" stroke="#3f6580" stroke-width="2" d="M4 24c6-11 20-13 29-3l10-8v22l-10-8c-9 10-23 8-29-3z"/><circle cx="13" cy="22" r="2.2" fill="#1d2226"/>'],
+['とり{肉|にく}','<path fill="#c97a3d" d="M30 6c10 2 14 13 8 21-5 7-13 8-18 6l-6 6c1 4-5 6-6 2-4-1-2-7 2-6l6-6C13 18 19 4 30 6z"/>'],
+['{残|のこ}ったカレー','<ellipse cx="24" cy="28" rx="21" ry="12" fill="#fff" stroke="#8b98a0" stroke-width="2"/><path fill="#fdf6df" d="M9 27c2-7 9-9 15-8v16c-8 1-15-2-15-8z"/><path fill="#a8621c" d="M24 19c9-1 15 3 15 8s-7 9-15 8z"/><path fill="#e0632c" d="M29 24h5v4h-5z"/>']],
+y:[['キャベツ','<circle cx="24" cy="25" r="18" fill="#a5cf6b" stroke="#5a8a2c" stroke-width="2"/><path fill="none" stroke="#5a8a2c" stroke-width="2" d="M24 43V20M24 30c-6-2-9-6-10-12M24 26c5-2 8-5 9-11"/>'],
+['トマト','<circle cx="24" cy="27" r="16" fill="#e0452f"/><path fill="#3f8a35" d="m24 16-9 2 5-6-3-5 6 3 3-5 2 6 6-1-4 4 4 4z"/>'],
+['にんじん','<path fill="#ee8a2c" stroke="#b55e10" stroke-width="1.5" d="M30 14c6 5 4 10 0 13L8 43c-2 1-4-1-3-3l15-23c3-4 6-6 10-3z"/><path fill="#4e9a3a" d="M29 15c-2-6 0-10 3-12l2 7 7-4-3 7 7 2c-4 4-10 5-16 0z"/>'],
+['きゅうり','<path fill="none" stroke="#3c7d34" stroke-width="13" stroke-linecap="round" d="M10 37C22 34 33 24 38 11"/><path fill="none" stroke="#7fbf62" stroke-width="2" stroke-dasharray="3 5" d="M12 36C23 32 32 23 37 12"/>'],
+['もやし','<g fill="none" stroke="#e9e2cc" stroke-width="4" stroke-linecap="round"><path d="M10 40C16 30 12 22 16 12M22 42c0-12 4-18 2-29M32 41c4-9-2-18 4-28"/></g><g fill="#d9b93c" stroke="#94771a" stroke-width="1"><circle cx="16" cy="11" r="4"/><circle cx="24" cy="12" r="4"/><circle cx="36" cy="12" r="4"/></g>'],
+['ほうれんそう','<path fill="#2f8040" d="M24 44C8 38 5 22 11 8c9 4 13 14 13 24 0-10 4-20 13-24 6 14 3 30-13 36z"/><path fill="none" stroke="#a9d79a" stroke-width="2" d="M24 44V22M24 38 14 18M24 38l10-20"/>']],
+t:[['ギョウザ','<path fill="#f3e3bd" stroke="#b58f4e" stroke-width="2" d="M4 33C6 17 16 10 24 10s18 7 20 23c-12 5-28 5-40 0z"/><path fill="none" stroke="#b58f4e" stroke-width="2" d="m13 17 3 6M21 13l1 7M29 14l-2 6M36 19l-4 5"/>'],
+['うどん','<path fill="#d9402f" d="M5 22h38c0 11-8 19-19 19S5 33 5 22z"/><g fill="none" stroke="#fbf3dc" stroke-width="4" stroke-linecap="round"><path d="M9 20c4-8 9 2 13-5s8 3 16 5"/></g><path fill="#a52d20" d="M5 21h38v4H5z"/>'],
+['えだまめ','<path fill="#7dbb4c" stroke="#47802a" stroke-width="2" d="M5 36C8 20 24 8 43 9c0 15-14 30-32 31-4 0-6-1-6-4z"/><g fill="#a8dc78"><circle cx="15" cy="32" r="4.5"/><circle cx="24" cy="25" r="4.5"/><circle cx="33" cy="17" r="4.5"/></g>'],
+['コロッケ','<ellipse cx="24" cy="26" rx="19" ry="13" fill="#c98534" stroke="#8a5516" stroke-width="2"/><g fill="#e9b768"><circle cx="15" cy="23" r="2"/><circle cx="24" cy="19" r="2"/><circle cx="32" cy="25" r="2"/><circle cx="21" cy="30" r="2"/><circle cx="30" cy="32" r="2"/></g>'],
+['パン','<path fill="#e9b768" stroke="#a56f26" stroke-width="2" d="M8 20c-5-9 5-13 16-13s21 4 16 13v21H8z"/><path fill="#fbe9c6" d="M13 20c-3-6 3-8 11-8s14 2 11 8v16H13z"/>']]};
+const AISU='<path fill="#e2ab5c" stroke="#94652c" stroke-width="1.5" d="m14 24 10 22 10-22z"/><circle cx="24" cy="16" r="12" fill="#fbe3ea" stroke="#d58aa2" stroke-width="2"/>',HEYA=[['r','{冷蔵室|れいぞうしつ}'],['y','{野菜室|やさいしつ}'],['t','{冷凍室|れいとうしつ}']],YOBI='月火水木金土日',YK=['げつ','か','すい','もく','きん','ど','にち'];
+let F=null;
+const reiMake=()=>{
+  const waku=[1,2,3,4,5,6,7].flatMap(d=>[d,d]),ran=(lo)=>{const k=waku.map((d,i)=>d>=lo?i:-1).filter(i=>i>=0);return waku.splice(k[Math.random()*k.length|0],1)[0]};
+  const f=Object.fromEntries(Object.entries(TBM).map(([k,v])=>[k,maze([...v])])),l=[],put=(loc,lo,o)=>{const x=f[loc].pop(),d=ran(lo);l.push({n:x[0],e:x[1],loc,taberu:d,dl:Math.min(7,d+(Math.random()*3|0)),ka:1,st:'',...o})};
+  put('t',4,{oku:1});put('r',4,{ka:4});put('y',4,{ka:4});put('t',3);for(let i=0;i<5;i++)put('r',1);for(let i=0;i<3;i++)put('y',1);
+  l.push({n:'アイス',e:AISU,loc:'t',dl:99,ka:1,st:'',oku:Math.random()<.6?1:0,aisu:1});return maze(l)};
+const reiStart=()=>{F=null;m.className='start';m.innerHTML=`<h1>${R('{冷蔵庫|れいぞうこ}の<br>1{週間|しゅうかん}')}</h1><p>${R('{月曜日|げつようび}から{日曜日|にちようび}まで、1日に2つまで{食|た}べられます。{日|ひ}がすぎた{食|た}べものは、すてることになります。')}</p><p>${R('{全部|ぜんぶ}{食|た}べきれるかな？ {中身|なかみ}は、{遊|あそ}ぶたびに{変|か}わります。')}</p><div class="act" style="margin-top:0">${modoru()}<button data-rei>はじめる</button></div>`};
+const rei=()=>{F={l:reiMake(),d:1,ake:'r',oku:false,era:[]};reiE('{今日|きょう}{食|た}べるものを、2つまでえらぼう。')};
+const reiAru=()=>F.l.filter(x=>!x.st&&x.ka<=F.d);
+const reiE=say=>{const q=F,ato=x=>x.aisu?'{期限|きげん}なし':x.dl===q.d?'{今日|きょう}まで':`あと${x.dl-q.d}{日|にち}`;
+  const heya=h=>{const a=reiAru().filter(x=>x.loc===h[0]),mi=a.filter(x=>!x.oku||q.oku),o=q.ake===h[0];
+    return `<section class="hy ${o?'ake':''} ${h[0]}"><button class="to" data-to="${h[0]}" aria-expanded="${o}">${R(h[1])}<i></i></button>${o?`<div class="nk">${mi.map(x=>`<button class="tb ${x.dl===q.d?'kyo':''}" data-tb="${q.l.indexOf(x)}" aria-pressed="${q.era.includes(x)}">${S(x.e)}<span>${R(x.n)}</span><small>${R(ato(x))}</small></button>`).join('')}${h[0]==='t'&&!q.oku?`<button class="tb ok2" data-oku>${S('<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M8 14h32v24H8zM8 14l6-7h20l6 7M20 26h8"/>')}<span>${R('{奥|おく}をさがす')}</span></button>`:''}${!mi.length&&(h[0]!=='t'||q.oku)?`<p>${R('からっぽです。')}</p>`:''}</div>`:''}</section>`};
+  m.className='';m.innerHTML=`<div class="hd"><h1>${R('{冷蔵庫|れいぞうこ}の1{週間|しゅうかん}')}</h1><button class="sub" data-end>やめる</button></div><ol id="you">${[...YOBI].map((y,i)=>`<li class="${i+1<q.d?'sumi':i+1===q.d?'ima':''}" ${i+1===q.d?'aria-current="date"':''}>${y}</li>`).join('')}</ol><p id="say" role="status">${R(say)}</p><div id="rei">${HEYA.map(heya).join('')}</div>
+<div id="bon"><p>${R('{今日|きょう}のごはん')}</p>${[0,1].map(i=>{const x=q.era[i];return x?`<button data-tb="${q.l.indexOf(x)}" aria-label="${P(x.n)}をもどす">${S(x.e)}</button>`:'<span></span>'}).join('')}<button data-taberu ${q.era.length?'':'class="sub"'}>${R((q.era.length?'{食|た}べて、':'{食|た}べずに、')+(q.d<7?'{次|つぎ}の{日|ひ}へ':'おわる'))}</button></div>`};
+const reiTb=i=>{const q=F,x=q.l[i],k=q.era.indexOf(x);if(k>=0){q.era.splice(k,1);reiE('1つ、もどしました。')}else if(q.era.length>1)reiE('1日に{食|た}べられるのは、2つまでです。');else{q.era.push(x);reiE(`「${x.n}」をえらびました。`)}};
+const reiTugi=()=>{const q=F,t=performance.now();if(t-(q.t||-999)<500)return;q.t=t;q.era.forEach(x=>x.st='tabe');q.era=[];q.d++;
+  const s=q.l.filter(x=>!x.st&&x.dl<q.d),mi=s.filter(x=>!x.oku||q.oku);s.forEach(x=>x.st='sute');
+  if(q.d>7)return reiEnd();const na=l=>l.map(x=>`「${x.n}」`).join('');
+  const y=`{${YOBI[q.d-1]}曜日|${YK[q.d-1]}ようび}です。`,ka=q.l.filter(x=>x.ka===q.d);
+  reiE(mi.length?`${na(mi)}は、{日|ひ}がすぎて、すてました。`:y);
+  if(q.d===4)$('say').insertAdjacentHTML('beforeend',`<br>${R(`${na(ka)}をもらいました！`)}`)};
+const reiEnd=()=>{const q=F;F=null;const w=q.l.filter(x=>!x.aisu),s=w.filter(x=>x.st==='sute'),n=w.length-s.length,ok=s.filter(x=>x.oku&&!q.oku),ai=q.l.find(x=>x.aisu);
+  m.className='res';m.innerHTML=`<h2>${R(s.length?`{食|た}べきれずにすてたものは、${s.length}つでした。`:'1{週間|しゅうかん}、{何|なに}もすてずに{食|た}べきりました！')}</h2><p class="big">${n}<small>${R(` / ${w.length}{個|こ}、{食|た}べました`)}</small></p>
+${ok.length?`<p class="talk">${R(`{冷凍室|れいとうしつ}の{奥|おく}に、「${ok[0].n}」が{残|のこ}っていました！`)}</p>`:''}
+${s.length?`<ul class="li off">${s.map(x=>`<li>${S(x.e)}<span>${R(x.n)}</span></li>`).join('')}</ul>`:''}
+<div class="hns"><h3>${R('アイスに{期限|きげん}がないのは、なぜ？')}</h3><p>${R(`${ai.oku&&!q.oku?'{冷凍室|れいとうしつ}の{奥|おく}には、アイスもかくれていました。':''}アイスは、マイナス18{度|ど}より{冷|つめ}たくしておけば、{長|なが}い{間|あいだ}おいしさがほとんど{変|か}わりません。だから、{賞味期限|しょうみきげん}を{書|か}かなくてもよいと{決|き}められています。{一度|いちど}とけたものや、{開|あ}けたものは、{早|はや}めに{食|た}べましょう。`)}</p>
+<h3>${R('{日|ひ}がすぎたら、すぐにすてる？')}</h3><p>${R('ゲームではすてましたが、ほんとうは2つあります。「{賞味期限|しょうみきげん}」は、おいしく{食|た}べられる{目安|めやす}です。すぎても、すぐに{食|た}べられなくなるわけではありません。「{消費期限|しょうひきげん}」は、{安全|あんぜん}に{食|た}べられる{期限|きげん}です。すぎたら、{食|た}べないほうがよいものです。')}</p>
+<h3>${R('{世界|せかい}の{食|た}べものは、どこでなくなる？')}</h3><p>${R('お{店|みせ}にとどく{前|まえ}に、{約|やく}13％がなくなります（2023年）。{冷|ひ}やす{設備|せつび}や{道|みち}がたりない{地域|ちいき}では、{運|はこ}ぶ{間|あいだ}にいたみやすく、{割合|わりあい}が{高|たか}くなります。')}</p><p>${R('お{店|みせ}・レストラン・{家|いえ}にとどいたあとにも、{約|やく}19％がすてられます（2022年）。そのうち6{割|わり}は{家|いえ}からです。')}</p>
+<h3>${R('{日本|にほん}の{家|いえ}では？')}</h3><p>${R('{食|た}べられるのにすてたものは、1年に{約|やく}224{万|まん}トン（2024{年度|ねんど}）。いちばん{多|おお}いのは、{手|て}つかずのまますてた{物|もの}で43％、{次|つぎ}が{食|た}べのこしで41％です。')}</p></div>
+<p class="talk">${R('{話|はな}してみよう：{家|いえ}の{冷蔵庫|れいぞうこ}や{冷凍庫|れいとうこ}の{奥|おく}に、{忘|わす}れているものはないかな？')}</p>
+<p class="wfd">${R('10月16日は{世界食料|せかいしょくりょう}デー。<br>10月は「{世界食料|せかいしょくりょう}デー」{月間|げっかん}です。')}<a href="https://worldfoodday-japan.net/" target="_blank" rel="noopener">${R('{月間|げっかん}のページを{見|み}る')}</a></p>
+<p class="note">${R('{出典|しゅってん}：{国連食糧農業機関|こくれんしょくりょうのうぎょうきかん}（FAO）、{国連環境計画|こくれんかんきょうけいかく}、{環境省|かんきょうしょう}、{消費者庁|しょうひしゃちょう}')}</p>
+<div class="act">${modoru()}<button data-rei>${R('もう{一度|いちど}')}</button></div>`;m.scrollTop=0};
 /* ---------- */
-const erabu=()=>{G=null;Z=null;m.className='start';m.innerHTML=`<h1>${R('{新|あたら}しいゲーム')}</h1><button data-ks>${R('1日3ドルでお{買|か}いもの')}</button><button data-gs>${R('ごみ{分|わ}けゲーム')}</button><button data-as>${R('わたしのくらし、{地球|ちきゅう}{何個分|なんこぶん}？')}</button><button data-ms>${R('{水|みず}をくみに{行|い}こう')}</button>`};
+const erabu=()=>{G=null;Z=null;F=null;m.className='start';m.innerHTML=`<h1>${R('{新|あたら}しいゲーム')}</h1><button data-ks>${R('1日3ドルでお{買|か}いもの')}</button><button data-gs>${R('ごみ{分|わ}けゲーム')}</button><button data-as>${R('わたしのくらし、{地球|ちきゅう}{何個分|なんこぶん}？')}</button><button data-ms>${R('{水|みず}をくみに{行|い}こう')}</button><button data-rs>${R('{冷蔵庫|れいぞうこ}の1{週間|しゅうかん}')}</button>`};
 m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if('end' in d){G=null;Z=null;document.querySelectorAll('body>.g').forEach(x=>x.remove());owari()}else if('ks' in d)kaiStart();else if('gs' in d)gomiStart();else if('as' in d)ashiStart();else if('ms' in d)mizuStart();else if('mizu' in d)mizu();else if(d.ire)mizuIku(d.ire);else if('gakko' in d)mizuEnd();else if('ashi' in d){kotae=[];ashi()}else if('mae' in d){kotae.pop();ashi()}else if(d.kota){kotae.push(+d.kota);ashi()}else if(d.kufu){const i=+d.kufu;kufu.has(i)?kufu.delete(i):kufu.add(i);b.setAttribute('aria-pressed',kufu.has(i));ashiE()}else if('kai' in d){kago={};kai()}else if('gomi' in d)gomi(+d.gomi);
+  if('end' in d){G=null;Z=null;F=null;document.querySelectorAll('body>.g').forEach(x=>x.remove());owari()}else if('ks' in d)kaiStart();else if('gs' in d)gomiStart();else if('as' in d)ashiStart();else if('ms' in d)mizuStart();else if('rs' in d)reiStart();else if('rei' in d)rei();else if(d.to){F.ake=d.to;reiE('{今日|きょう}{食|た}べるものを、2つまでえらぼう。')}else if('oku' in d){F.oku=true;reiE('{奥|おく}から、{出|で}てきました！')}else if(d.tb)reiTb(+d.tb);else if('taberu' in d)reiTugi();else if('mizu' in d)mizu();else if(d.ire)mizuIku(d.ire);else if('gakko' in d)mizuEnd();else if('ashi' in d){kotae=[];ashi()}else if('mae' in d){kotae.pop();ashi()}else if(d.kota){kotae.push(+d.kota);ashi()}else if(d.kufu){const i=+d.kufu;kufu.has(i)?kufu.delete(i):kufu.add(i);b.setAttribute('aria-pressed',kufu.has(i));ashiE()}else if('kai' in d){kago={};kai()}else if('gomi' in d)gomi(+d.gomi);
   else if(d.buy)kau(d.buy);else if(d.herasu){kago[d.herasu]--;$('say').innerHTML='1つ、もどしました。';egaku()}else if('kime' in d)kaiEnd();
   else if(d.bin&&G){const o=mae();if(o)ireru(o,d.bin)}});
-({kai:kaiStart,gomi:gomiStart,ashi:ashiStart,mizu:mizuStart}[location.hash.startsWith('#m-')?location.hash.slice(3):'']||erabu)();
+({kai:kaiStart,gomi:gomiStart,ashi:ashiStart,mizu:mizuStart,rei:reiStart}[location.hash.startsWith('#m-')?location.hash.slice(3):'']||erabu)();
 </script></body></html>
